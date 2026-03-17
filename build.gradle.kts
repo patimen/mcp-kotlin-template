@@ -15,9 +15,19 @@ repositories {
 
 dependencies {
     implementation("io.modelcontextprotocol:kotlin-sdk:0.5.0")
+    implementation("io.ktor:ktor-client-core:3.0.1")
+    implementation("io.ktor:ktor-client-cio:3.0.1")
+    implementation("io.ktor:ktor-client-content-negotiation:3.0.1")
+    implementation("io.ktor:ktor-serialization-kotlinx-json:3.0.1")
+    implementation("io.ktor:ktor-server-core:3.0.1")
+    implementation("io.ktor:ktor-server-cio:3.0.1")
+    implementation("io.ktor:ktor-server-sse:3.0.1")
+    implementation("io.ktor:ktor-server-content-negotiation:3.0.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
     implementation("com.google.code.gson:gson:2.10.1")
     testImplementation(kotlin("test"))
     testImplementation("org.assertj:assertj-core:3.24.2")
+    testImplementation("io.ktor:ktor-client-mock:3.0.1")
 }
 
 tasks.test {
@@ -34,7 +44,7 @@ application {
 
 // Configure the shadow JAR
 tasks.withType<com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar> {
-    archiveBaseName.set("mcp-kotlin-template")
+    archiveBaseName.set("beeminder-mcp")
     archiveClassifier.set("")
     archiveVersion.set(version.toString())
     mergeServiceFiles()
