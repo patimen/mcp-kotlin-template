@@ -1,18 +1,17 @@
-package com.ame
+package com.ame.server
 
-import com.ame.prompts.helloPrompt
-import com.ame.resources.helloResource
-import com.ame.tools.helloTool
+import com.ame.client.MemoryApiClient
+import com.ame.tools.createMemoryTools
 import io.modelcontextprotocol.kotlin.sdk.Implementation
 import io.modelcontextprotocol.kotlin.sdk.ServerCapabilities
 import io.modelcontextprotocol.kotlin.sdk.server.Server
 import io.modelcontextprotocol.kotlin.sdk.server.ServerOptions
 
-fun createServer(): Server {
+fun createServer(apiClient: MemoryApiClient): Server {
     val server = Server(
         serverInfo = Implementation(
-            name = "mcp-kotlin-template",
-            version = "1.0,0"
+            name = "personal-memory-mcp-server",
+            version = "1.0.0"
         ),
         options = ServerOptions(
             capabilities = ServerCapabilities(
@@ -29,8 +28,8 @@ fun createServer(): Server {
             )
         )
     )
-    server.addResources(listOf(helloResource))
-    server.addTools(listOf(helloTool))
-    server.addPrompts(listOf(helloPrompt))
+    
+    server.addTools(createMemoryTools(apiClient))
+    
     return server
 }

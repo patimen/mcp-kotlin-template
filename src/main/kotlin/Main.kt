@@ -1,5 +1,7 @@
 package com.ame
 
+import com.ame.client.MemoryApiClient
+import com.ame.server.createServer
 import io.ktor.http.*
 import io.ktor.server.application.*
 import io.ktor.server.cio.*
@@ -28,7 +30,9 @@ import kotlinx.io.buffered
  * - "--sse-server <port>": Runs an SSE MCP server with a plain configuration.
  */
 fun main(args: Array<String>) {
-    val server = createServer()
+    val baseUrl = System.getenv("MEMORY_SERVICE_BASE_URL") ?: "https://us-west1-mindcache-422521.cloudfunctions.net/mind-cache-primary"
+    val apiClient = MemoryApiClient(baseUrl)
+    val server = createServer(apiClient)
     val command = args.firstOrNull() ?: "--stdio"
     val port = args.getOrNull(1)?.toIntOrNull() ?: 3001
     when (command) {

@@ -13,11 +13,27 @@ repositories {
     mavenCentral()
 }
 
+val ktorVersion = "3.0.1"
+
 dependencies {
     implementation("io.modelcontextprotocol:kotlin-sdk:0.5.0")
     implementation("com.google.code.gson:gson:2.10.1")
+    
+    implementation("io.ktor:ktor-client-core:$ktorVersion")
+    implementation("io.ktor:ktor-client-cio:$ktorVersion")
+    implementation("io.ktor:ktor-client-content-negotiation:$ktorVersion")
+    implementation("io.ktor:ktor-serialization-kotlinx-json:$ktorVersion")
+    implementation("io.ktor:ktor-server-core:$ktorVersion")
+    implementation("io.ktor:ktor-server-cio:$ktorVersion")
+    implementation("io.ktor:ktor-server-sse:$ktorVersion")
+    implementation("io.ktor:ktor-server-content-negotiation:$ktorVersion")
+
     testImplementation(kotlin("test"))
     testImplementation("org.assertj:assertj-core:3.24.2")
+    testImplementation("io.ktor:ktor-client-mock:$ktorVersion")
+    testImplementation("io.ktor:ktor-server-test-host:$ktorVersion")
+    testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.2")
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.10.2")
 }
 
 tasks.test {
@@ -34,7 +50,7 @@ application {
 
 // Configure the shadow JAR
 tasks.withType<com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar> {
-    archiveBaseName.set("mcp-kotlin-template")
+    archiveBaseName.set("personal-memory-mcp-server")
     archiveClassifier.set("")
     archiveVersion.set(version.toString())
     mergeServiceFiles()
